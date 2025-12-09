@@ -31,7 +31,8 @@ Before starting with the process of development we analysed the Space Invaders g
 ### [Commit ed18418 - Player Wip](https://github.com/drak-o/Invaders/commit/ed18418572b6fe9eab1706b92ddfc90ec39d945a)
 This commit was done by Ionut Cristian Ionescu and it involved initializing the repository and creating an appropriate project layout where each distinct entity such as the invaders and the player inherit from a class called Entity. Listening for key presses has been implemented, allowing for the user to move left or right, while running a shoot() when the space bar is pressed.
 
-<img width="616" height="657" alt="image" src="https://github.com/user-attachments/assets/18c59332-39df-4262-9afc-3fecce1b8492" />
+The following gif demonstrates movement of the player:
+![20251209-1843-41 6286377](https://github.com/user-attachments/assets/f0742c2b-98df-4f6e-a391-38f7648aa425)
 
 ### [Commit a38f3c5 - dirty bullets](https://github.com/drak-o/Invaders/commit/a38f3c546f5c5f009198448912e9bcd30794a799)
 This commit was created by Ionut Cristian Ionescu and it implemented groups to fix an issue with drawing by using layers.
@@ -41,7 +42,8 @@ The entity class now inherits from pygame.sprite.Sprite to support groups.
 
 Testing has revealead that simultaneous key presses are not supported.
 
-<img width="605" height="650" alt="image" src="https://github.com/user-attachments/assets/89690ec5-8734-4ac0-b7a8-2c30baf859ce" />
+The following gif demonstrates the player shooting:
+![20251209-1845-13 3171640](https://github.com/user-attachments/assets/be5d506a-6500-4e8a-a9f6-5a830a60415f)
 
 
 ### [Commit 59234ee - bullets](https://github.com/drak-o/Invaders/commit/59234ee90eb921fc067af077cfd58b3532d2f690)
@@ -66,9 +68,35 @@ This commit included some minimal comments which reinforced code readability.
 ### [Commit 3d0682d - invader wip](https://github.com/drak-o/Invaders/commit/3d0682db2f874372839dfcbb546f8be8626caf16)
 This commit was done by Ionut Cristian Ionescu and implemented one Invader type based on the code created for the Player class, along with collisions between the players bullet and the invader based on the code produced by Samipa for the bullet to barrier collision.
 
-next picture features the Invaders bullet passing through the player:
+The following gif shows the current game state:
+![20251209-1841-04 6818850](https://github.com/user-attachments/assets/bcc4591a-d9c0-4b91-b59e-ba35c8633bc0)
 
-<img width="612" height="652" alt="image" src="https://github.com/user-attachments/assets/2aadab8b-4ddf-483d-a0cc-991ab608c73e" />
+### [Commit 14c6567 - Invader Bullet Collisions](https://github.com/drak-o/Invaders/commit/14c6567ea9578ece3669b831e4814c02cfbacb64)
+This commit was done by Ionut Cristian Ionescu and implemented the collision of the Invader's bullets with the Player as part of the main.py file, based yet again on the collisions for the barriers. This commit started building towards the idea of Event Listeners and Event Handlers. 
+
+The following gif demonstrates collsions and player death by quitting:
+![20251209-1853-43 8549816](https://github.com/user-attachments/assets/c6f5f399-cc41-4a72-b1b9-7d5e8e788b3c)
+
+
+### [Commit 7604fff - refactor and performance fix](https://github.com/drak-o/Invaders/commit/7604fffe05b87de09f8677c52029e06ce419483e)
+This commit solved an image based pygame problem affecting performance that would output:
+```bash
+libpng warning: iCCP: known incorrect sRGB profile
+```
+Instructions for solving this in the future are included as part of the README.md as well.
+
+A new file called Events.py has been created, all event based functions from the project have been moved to this file. Centralizing events is much cleaner. This class currently takes an instance of game as an argument which is wrong.
+
+### [Commit 65db94b - minor refactoring](https://github.com/drak-o/Invaders/commit/65db94b04978385cd70753f6c6976cac08506ce9)
+The class from Events.py called MainEvents does not take game as a paramenter anymore, it takes an instance of the player, the array of barriers, and the invaders as arguments.
+As part of the same file, handle_events() has been created which is a master function calling most functions from the file so that the event listeners can be ran in one line in main.py as part of the game loop.
+
+Player death now draws a black screen, waits and then quits, the gif demonstrates that:
+![20251209-1934-33 7098437](https://github.com/user-attachments/assets/32d025e8-87b6-4da3-957e-992ead096dae)
+
+### [Commit eb1e433](https://github.com/drak-o/Invaders/commit/eb1e4333d328a884929cdbfc08b3845018268e62)
+Added docstring to MainEvents, player death is now handled and listened for in the handle_events() that is part of MainEvents.
+The main game loop does not feature a running flag anymore because I wanted to stop the loop from functions
 
 ### Testing
 
