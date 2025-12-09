@@ -96,7 +96,7 @@ Player death now draws a black screen, waits and then quits, the gif demonstrate
 
 ### [Commit eb1e433](https://github.com/drak-o/Invaders/commit/eb1e4333d328a884929cdbfc08b3845018268e62)
 Added docstring to MainEvents, player death is now handled and listened for in the handle_events() that is part of MainEvents.
-The main game loop does not feature a running flag anymore because I wanted to stop the loop from functions
+The main game loop does not feature a running flag anymore because I wanted to stop the loop from the event handler functions.
 
 ### Testing
 
