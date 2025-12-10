@@ -32,6 +32,7 @@ Before starting with the process of development we analysed the Space Invaders g
 This commit involved initializing the repository and creating an appropriate project layout where each distinct entity such as the invaders and the player inherit from a class called Entity. Listening for key presses has been implemented, allowing for the user to move left or right, while running a shoot() when the space bar is pressed.
 
 The following gif demonstrates movement of the player:
+
 ![20251209-1843-41 6286377](https://github.com/user-attachments/assets/f0742c2b-98df-4f6e-a391-38f7648aa425)
 
 ### [Commit a38f3c5 - dirty bullets (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/a38f3c546f5c5f009198448912e9bcd30794a799)
@@ -43,6 +44,7 @@ The entity class now inherits from pygame.sprite.Sprite to support groups.
 Testing has revealead that simultaneous key presses are not supported.
 
 The following gif demonstrates the player shooting:
+
 ![20251209-1845-13 3171640](https://github.com/user-attachments/assets/be5d506a-6500-4e8a-a9f6-5a830a60415f)
 
 
@@ -69,12 +71,14 @@ This commit included some minimal comments which reinforced code readability as 
 Implemented one Invader type based on the code created for the Player class, along with collisions between the players bullet and the invader based on the code produced by Samipa for the bullet to barrier collision.
 
 The following gif shows the current game state:
+
 ![20251209-1841-04 6818850](https://github.com/user-attachments/assets/bcc4591a-d9c0-4b91-b59e-ba35c8633bc0)
 
 ### [Commit 14c6567 - Invader Bullet Collisions (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/14c6567ea9578ece3669b831e4814c02cfbacb64)
 Implemented the collision of the Invader's bullets with the Player as part of the main.py file, based yet again on the collisions for the barriers. This commit started building towards the idea of Event Listeners and Event Handlers. 
 
 The following gif demonstrates collsions and player death by quitting:
+
 ![20251209-1853-43 8549816](https://github.com/user-attachments/assets/c6f5f399-cc41-4a72-b1b9-7d5e8e788b3c)
 
 
@@ -92,6 +96,7 @@ The class from Events.py called MainEvents does not take game as a paramenter an
 As part of the same file, handle_events() has been created which is a master function calling most functions from the file so that the event listeners can be ran in one line in main.py as part of the game loop.
 
 Player death now draws a black screen, waits and then quits, the gif demonstrates that:
+
 ![20251209-1934-33 7098437](https://github.com/user-attachments/assets/32d025e8-87b6-4da3-957e-992ead096dae)
 
 ### [Commit eb1e433 - player respawn and refactor (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/eb1e4333d328a884929cdbfc08b3845018268e62)
@@ -99,6 +104,7 @@ Added docstring to MainEvents, player death is now handled and listened for in t
 The main game loop does not feature a running flag anymore because I wanted to stop the loop from the event handler functions. The logic for player respawn has been implemented, we basically move the player of the screen and block inputs when respawning.
 
 The following gif demonstrates player respawn and death:
+
 ![20251209-1949-56 2268089](https://github.com/user-attachments/assets/c71cc2d5-0793-47df-b3dc-a63fe4baa830)
 
 ### [Commit 26c949a - text wip (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/26c949a2c66653f7c974799add122479ce4250c7)
@@ -107,6 +113,7 @@ Because Fabiana left the group I improvised and increased the health of the inva
 Basic Text has been implemented as part of the main.py file, which should be moved to a standalone file in the future.
 
 The next gif showcases the new features:
+
 ![20251210-1900-40 7561121](https://github.com/user-attachments/assets/56d0e3fa-d560-412c-8331-9c8a42194b98)
 
 ### [Commit dff4506 - text (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/dff450696037191e99b7346afcb38432245c0da6)
@@ -120,22 +127,41 @@ Instead of doing the cleanup of the pygame window as part of the event handlers 
 ### [Commit 09cb7f5 - reskin (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3)
 Because the graphics were underwhelming previously, I decided to create some 3D sea-themed renders that I could use as part of the project, the background is from [cen.acs.org](https://s7d1.scene7.com/is/image/CENODS/09806-feature2-reef-hero?$hero$&fmt=webp). 
 
-Here are the assets created:
-[Anchor.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-fdc0e1100d581c18e4f64cd77d8ec922440226487c747603b8045927754db282)
+Here are the assets:
 
-[‎media/Background.jpg](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-dd1f5ac88225f6e2b7dfd23abff051df3cfc581a68f2b0e7ddf85ed9993372c5)
+| Filename      | Image |
+|---------------|-------|
+| Anchor.png    | ![Anchor](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Anchor.png) |
+| Background.jpg | ![Background](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Background.jpg) |
+| Barrier0.png  | ![Barrier0](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Barrier0.png) |
+| Barrier1.png  | ![Barrier1](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Barrier1.png) |
+| Barrier2.png  | ![Barrier2](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Barrier2.png) |
+| Barrier3.png  | ![Barrier3](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Barrier3.png) |
+| Boat.png      | ![Boat](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Boat.png) |
+| Bubble.png    | ![Bubble](https://raw.githubusercontent.com/drak-o/Invaders/main/media/Bubble.png) |
 
-[‎media/Barrier0.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-de5d963406d9b6afe9baf2aa3bcfd721155f89b886e31f05c67531b786314a69)
+The following video shows the current state of the game:
 
-[media/Barrier1.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-ea7a5a4e9c02bff583871be40999c3d3935600f75c80834a0109e07ac266168c)
 
-[media/Barrier2.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-37d8f620f7782046615587d38775174c93c91c109d367599fb7c4f290924ee7e)
+https://github.com/user-attachments/assets/48fd2b2e-95ca-4f9b-b4e0-46ae142a98fc
 
-[media/Barrier3.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-ed7e1545b01a4b56a3ed3bddaecedbc38b5a78612d7c335ffa3357b792c47098)
+[Commit 4fd4062 - bubbles(Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/4fd4062757f96e38af8f7411da361d439e875adf)
+This commit scales the bullets of the invader appropriately, to fit the new sprites.
 
-[‎media/Boat.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-b2062289adc67ce1414ae1429027387962d09f6a3e5805cd16f75aca77b9127f)
+[Commit 06501a7 - fixed issue with removal of bullets](https://github.com/drak-o/Invaders/commit/06501a76d422faadf059716a93d292c1105d64f4)
+Manual testing has revealed that whenever bullets would go offscreen or be "deleted" they would not be removed from the array in which they are stored. This is because previously event handlers would remove the bullet from a copy of the bullets list instead of the original one.
 
-[‎media/Bubble.png](https://github.com/drak-o/Invaders/commit/09cb7f5271a5a709f219f28901240d99a8f98fe3#diff-0bc4176e9636db14a8c93aefc8d6a94eb2cb238e77b0a6a2f63898973473de1e)
+[Commit e43e104 - before testing (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/e43e10417b03d5ad3ebb62aaa5cc31199c46d613)
+This commit involved naming the arguments passed to classes as part of main.py and changing some hard-coded values to be arguments instead, as part of the Player.py file. Opting for arguments instead of hard-coded values is crucial when eventually testing because you want components to be as controllable as possible.
+
+[Commit 6c955a9 - testing wip (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/6c955a9e31c376b6ef454bb9e74d9c8b5ddc5222)
+I've researched the unittest library, allowing me to have a basic understanding of key concepts. The README.md has been modified to feature some testing key concepts, the color of the rocks was slightly changed to be brighter and a medusa.png asset to be used for the invader has been added.
+
+Two distinct automated tests have been made:
+1. TestGame which asserts if we can make an instance of the Game class
+2. TestPlayerMovement which, right now, asserts if we can move left, by simulating key presses
+
+
 
 ### Testing
 
