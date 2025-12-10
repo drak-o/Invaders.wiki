@@ -94,9 +94,17 @@ As part of the same file, handle_events() has been created which is a master fun
 Player death now draws a black screen, waits and then quits, the gif demonstrates that:
 ![20251209-1934-33 7098437](https://github.com/user-attachments/assets/32d025e8-87b6-4da3-957e-992ead096dae)
 
-### [Commit eb1e433](https://github.com/drak-o/Invaders/commit/eb1e4333d328a884929cdbfc08b3845018268e62)
+### [Commit eb1e433 - player respawn and refactor](https://github.com/drak-o/Invaders/commit/eb1e4333d328a884929cdbfc08b3845018268e62)
 Added docstring to MainEvents, player death is now handled and listened for in the handle_events() that is part of MainEvents.
-The main game loop does not feature a running flag anymore because I wanted to stop the loop from the event handler functions.
+The main game loop does not feature a running flag anymore because I wanted to stop the loop from the event handler functions. The logic for player respawn has been implemented, we basically move the player of the screen and block inputs when respawning.
+
+The following gif demonstrates player respawn and death:
+![20251209-1949-56 2268089](https://github.com/user-attachments/assets/c71cc2d5-0793-47df-b3dc-a63fe4baa830)
+
+### [Commit 26c949a - text wip](https://github.com/drak-o/Invaders/commit/26c949a2c66653f7c974799add122479ce4250c7)
+The class Octopus was renamed to a more generic Invader.
+Because Fabiana left the group I improvised and increased the health of the invader to 25, making the Invader resemble a boss battle.
+
 
 ### Testing
 
