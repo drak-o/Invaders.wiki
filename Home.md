@@ -164,14 +164,53 @@ Two distinct automated tests have been made:
 
 
 ### Testing
+To confirm that our solution meets the requirements specified in the brief, we must conduct targeted testing. This process validates functionality and improves the overall reliability of the final product.
 
-| Test ID | Test Description | Why? | Who? | How? | Test Data | Expected Result | Actual Result |
-|---------|------------------|------|------|-------|-----------|------------------|----------------|
-| T01 | Verify that player bullets destroy an invader on collision | Confirms bullet–invader collision logic works | Ionut | Spawn player + invader, shoot toward invader | Player bullet fired at invader’s position | Invader is removed and bullet disappears | PASS – invader destroyed correctly |
-| T02 |  |  |  |  |  |  |  |
-| T03 |  |  |  |  |  |  |  |
-| T04 |  |  |  |  |  |  |  |
-| T05 |  |  |  |  |  |  |  |
+| Test ID | Test Description                                                     | Why?                                                                                                                                              | Who?  | How?                                                                                                                                                | Test Data                                                                                           | Expected Result                                                                                                | Actual Result                                              |
+| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| T01     | Verify that the game runs.                                           | One of the most important requirements is that the game must run.                                                                                 | Ionut | Run the game.                                                                                                                                       | Run the program and do nothing.                                                                     | The program should run, without error.                                                                         | PASS - the program is interpreted.                         |
+| T02     | Verify that the Invader can hit the player.                          | The invader must be able to damage the player.                                                                                                    | Ionut | Spawn the main invader and the player.                                                                                                              | Run the program and do nothing.                                                                     | The player should get hit by the bullets of the invader which disappears on collision.                         | PASS – player hit.                                         |
+| T03     | Verify that the Player respawns.                                     | The user must know if they have been hit, a respawn is a good way to do that.                                                                     | Ionut | Spawn the main invader and the player.                                                                                                              | Run the program and do nothing.                                                                     | The player should get hit by the bullet and "disappear" for a while.                                           | PASS – player hit and health decremented.                  |
+| T04     | Verify that the player can move.                                     | The player must be able to move so that he can avoid the bullets of the invader.                                                                  | Ionut | Spawn the main invader and the player. Press the buttons to move.                                                                                   | Run the program and press the "left" key for 1 second, followed by the "right" key for 1 second.    | The player should move left and then right appropriately with not errors.                                      | PASS - the player moved left then right.                   |
+| T06     | Verify that the player can hold shoot.                               | The player should shoot so that he can interact with the main environment.                                                                        | Ionut | Spawn the main invader and the player. Press the button to shoot.                                                                                   | Run the program and hold the "space" key.                                                           | The player should start shooting, eventually dying because they are hit by the invader.                        | PASS - the player can shoot by holding "space".            |
+| T07     | Verify that the bullets of the player destroy the invader.           | The player must be able to destroy invaders.                                                                                                      | Ionut | Spawn the main invader and the player. The player shoots the invader.                                                                               | Set the health parameter of the invader to 1, run the game, press the button to shoot.              | Invader is removed and bullet disappears.                                                                      | PASS – invader destroyed correctly.                        |
+| T08     | Verify that simultaneous inputs for the player function as expected. | The game must support multiple inputs at once allowing for a better user experience.                                                              | Ionut | Spawn the main invader and the player. Try to move and shoot at the same time.                                                                      | run the game, press the "left" button, without letting go, press "space" button.                    | The player should start shooting while moving left.                                                            | PASS - the player moved left while shooting.               |
+| T09     | Verify that the player health decreases when hit by the invader.     | As specified in the brief the health of the player must be decreased by 1 when hit. This is a basic requirement of implementing "space invaders". | Ionut | Spawn the main invader and the player.                                                                                                              | Run the program and do nothing.                                                                     | The player should be hit and the "Health: int" text in the bottom left corner should be decremented,           | PASS - the health of the player is lowered by 1, when hit. |
+| T10     | Verify that player death is handled appropriately.                   | The player must know that they have died and gameplay should be over.                                                                             | Ionut | Spawn the main invader and the player.                                                                                                              | Run the program and do nothing.                                                                     | The player should eventually die and a screen saying "game over :(" should show.                               | PASS - player death is handled appropriately.              |
+| T11     | Verify that the player cannot shoot while not visible.               | Being able to interact with the game while in the respawn state is not an intended result. It would confuse the player as well.                   | Ionut | Spawn the main invader and the player. The player should be hit and the respawn logic should be triggered. During this stage press the shoot button | Run the program, wait to be hit by the Invader then press "space".                                  | The player is hit, going invisible, during this the tester is not able to shoot, the player shortly reappears. | PASS - shooting is not allowed during respawn.             |
+| T12     | verify that bullets get removed from the state arrays.               | Bullets should be removed from memory when off the screen or after colliding with an entity.                                                      | Ionut | Spawn the main invader and the player. Play the game as normal and log the bullet arrays.                                                           | Uncomment lines 107-111 as part of the main.py file. Run the program, keep the "space" key pressed. | Each respective array for bullets should not accumulate bullets that are "deleted".                            | FAIL - Bullets were not removed from the correct arrays.   |
+
+### Testing Footage
+### UML
+### Concepts Used
+The **pillars of Object Oriented Programming** have been used to aid the creation of this project:
+- **Inheritance**: done by having a class called `Entity` which all entities inherit from.
+- **Abstraction:** done by "hiding" implementation details behind methods such as `shoot()`
+- **Encapsulation:** the project is split up into classes that contain their related methods.
+- **Polymorphism:** the project only implements this pillar of OOP in a weak manner through the update() function of each entity.
+
+**Event-Driven Programming** is another key concept that has been used as part of this project. The architecture is clearly separated between event listeners and handlers allowing the game to react to the actions of a user. This architecture allows for the code to be easily maintainable in the potential future.
+
+**The Game Loop** is another concept used by this implementation, going hand in hand with the Event-Driven architecture specified earlier.  This was used to make the gameplay deterministic.
+
+**Collision Detection** was implemented between bullets and all entities. This required:
+- each entity to have a bounding rectangle
+- state updates on collision
+- the reduction of health and object destruction logic via sprite changes
+Collisions were a key requirement of the Space Invaders game, specified in the brief as well.
+
+**Data Structures** were used such as:
+- lists for storing active bullets, invaders 
+- custom data types created by using classes that contained a series of attributes
+
+**Version Control** through the means of Git and GitHub, allowing for appropriate collaboration and most importantly incremental commits. Having a centralized history for any project is very important, allowing development to be much more dynamic. If it would have been a larger project, the Issues feature and the project management tools offered by GitHub or Jira should have been used more. 
+
+**Testing** has been done both manually and automated by the means of the unittest framework included in Python. These tests aimed to verify the core mechanics of the video game.e
+
+this section is still being written
+### Progress Summary and Conclusion  
+
+
 
 
 **Progress Summary:**  
