@@ -165,5 +165,14 @@ Two distinct automated tests have been made:
 
 ### Testing
 
+| Test ID | Test Description | Why? | Who? | How? | Test Data | Expected Result | Actual Result |
+|---------|------------------|------|------|-------|-----------|------------------|----------------|
+| T01 | Verify that player bullets destroy an invader on collision | Confirms bullet–invader collision logic works | Ionut | Spawn player + invader, shoot toward invader | Player bullet fired at invader’s position | Invader is removed and bullet disappears | PASS – invader destroyed correctly |
+| T02 |  |  |  |  |  |  |  |
+| T03 |  |  |  |  |  |  |  |
+| T04 |  |  |  |  |  |  |  |
+| T05 |  |  |  |  |  |  |  |
+
+
 **Progress Summary:**  
 
