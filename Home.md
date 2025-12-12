@@ -87,6 +87,19 @@ What I contributed:
 •Adjusted spacing and alignment
 
 These changes can be seen in the commit history under my GitHub username.
+##commits
+<img width="896" height="683" alt="image" src="https://github.com/user-attachments/assets/36516055-d52a-42a7-8f99-9a435b179ce8" />
+ # A barrier entity that extends `Entity
+
+<img width="763" height="382" alt="image" src="https://github.com/user-attachments/assets/19b2ec7c-10b7-4828-9188-2128f2aee7e9" />
+ # Four barriers and append them to the barriers list
+<img width="751" height="407" alt="image" src="https://github.com/user-attachments/assets/f0bb2995-6b36-42fa-816b-f1643c5c6407" />
+ # barrier health test
+
+
+
+
+
 
 
 
