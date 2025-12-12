@@ -1,4 +1,4 @@
-# Project Wiki - Requirement Documentation
+![alt](url)# Project Wiki - Requirement Documentation
 *Module code & title*: COM4008 Programming Concepts
 
 # 1. Overview of the Requirement
@@ -67,6 +67,28 @@ Updated the README.md file to feature set up instructions for university compute
 This commit included some minimal comments which reinforced code readability as well.
 
 ### Samipa should talk about her commits here
+ My Work in the Group Repository
+
+This project is stored in our group GitHub repository:
+https://github.com/darko-o/Invaders
+
+Inside this repository, my main contribution was working on the Barriers (Shields) system for the Space Invaders game.
+
+Files I worked on:
+•barrier.py (or the file that contains the barrier class)
+•main.py (where I added or updated the code for barrier placement and collisions)
+•Any related sprite or image assets for the barriers
+
+What I contributed:
+•Created the barrier objects
+•Placed barriers on the screen
+•Added collision detection with bullets
+•Tested and debugged barrier behaviour
+•Adjusted spacing and alignment
+
+These changes can be seen in the commit history under my GitHub username.
+
+
 
 ### [Commit 3d0682d - invader wip (Ionut Cristian Ionescu)](https://github.com/drak-o/Invaders/commit/3d0682db2f874372839dfcbb546f8be8626caf16)
 Implemented one Invader type based on the code created for the Player class, along with collisions between the players bullet and the invader based on the code produced by Samipa for the bullet to barrier collision.
