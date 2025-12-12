@@ -239,15 +239,12 @@ Collisions were a key requirement of the Space Invaders game, specified in the b
 - lists for storing active bullets, invaders 
 - custom data types created by using classes that contained a series of attributes
 
-**Version Control** through the means of Git and GitHub, allowing for appropriate collaboration and most importantly incremental commits. Having a centralized history for any project is very important, allowing development to be much more dynamic. If it would have been a larger project, the Issues feature and the project management tools offered by GitHub or Jira should have been used more. 
+**Version Control and collaborative development** through the means of Git and GitHub, allowing for appropriate collaboration and most importantly incremental commits. Having a centralized history for any project is very important, allowing development to be much more dynamic. If it would have been a larger project, the Issues feature and the project management tools offered by GitHub or Jira should have been used more. 
 
-**Testing** has been done both manually and automated by the means of the unittest framework included in Python. These tests aimed to verify the core mechanics of the video game.e
+**Testing** has been done both manually and automated by the means of the unittest framework included in Python. These tests aimed to verify the core mechanics of the video game
 
-this section is still being written
 ### Progress Summary and Conclusion  
+Both requirements were completed succesfully and integrated into the game. The player can shoot continously, the bullets interact appropriatelly with other entites, the player loses lives and respawns appropriately, and the barriers degrade when hit.
 
-
-
-
-**Progress Summary:**  
+Version control has been used to ensure efficient development and the documentation of progress. Testing has been done both manually and automatically, to produce features that align with the learning outcomes of the module.
 
