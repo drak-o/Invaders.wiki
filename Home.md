@@ -1,4 +1,4 @@
-![alt](url)# Project Wiki - Requirement Documentation
+# Project Wiki - Requirement Documentation
 *Module code & title*: COM4008 Programming Concepts
 
 # 1. Overview of the Requirement
