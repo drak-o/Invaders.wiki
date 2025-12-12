@@ -14,6 +14,7 @@ We have chosen the Space Invaders Codebase to be done in Python
 
 - The four green barriers should diminish every time they are shot by both the invaders and the defender/player. This will be implemented by Samipa Adhikari.
 
+
 ### Overview
 The purpose of this assignment was not only to asses our programming skills but to evaluate teamwork, version control, and our ability to document and test our software as well.
 
